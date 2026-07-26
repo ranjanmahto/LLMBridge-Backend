@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@huggingface/inference": "^4.13.18",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/auto-instrumentations-node": "^0.78.0",
     "axios": "^1.17.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
