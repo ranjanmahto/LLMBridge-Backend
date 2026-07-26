@@ -3,13 +3,9 @@ const {summarizerClient} = require('../summarizerClient');
 
  const summarizeRouter= express.Router();
 
-summarizeRouter.post('/', async (req,res,next)=>{
-    const {conversation, triggerSignozTest} = req.body;
+summarizeRouter.post('/', async (req,res)=>{
+    const {conversation} = req.body;
     let messageToSend=[];
-
-    if (triggerSignozTest) {
-        return next(new Error('Intentional Signoz test error'));
-    }
 
     if(conversation.length>=12)
     {
@@ -86,7 +82,7 @@ Return only the summary.`
     catch(error)
     {
         console.error('Error summarizing conversation:', error);
-        next(error);
+        res.status(500).json({error: 'Error occured while generating context , please generate again.'});
     }
 })
 
